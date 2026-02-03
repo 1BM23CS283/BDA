@@ -1,0 +1,377 @@
+MongoDB> use iot_analytics
+switched to db iot_analytics
+iot_analytics> db.devices.insertMany([
+...   {
+...     device_id: 1,
+...     device_name: "ESP32-Node-01",
+...     device_type: "Microcontroller",
+...     status: "ACTIVE",
+...     registered_at: new Date()
+...   },
+...   {
+...     device_id: 2,
+...     device_name: "RaspberryPi-Edge-01",
+...     device_type: "Edge Device",
+...     status: "ACTIVE",
+...     registered_at: new Date()
+...   }
+... ])
+...
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6981beda60a002868f628ca2'),
+    '1': ObjectId('6981beda60a002868f628ca3')
+  }
+}
+iot_analytics> db.sensors.insertMany([
+...   {
+...     sensor_id: 1,
+...     sensor_name: "Temp Sensor A",
+...     sensor_type: "Temperature",
+...     unit: "°C",
+...     location: "Factory Floor",
+...     created_at: new Date()
+...   },
+...   {
+...     sensor_id: 2,
+...     sensor_name: "Humidity Sensor B",
+...     sensor_type: "Humidity",
+...     unit: "%",
+...     location: "Warehouse",
+...     created_at: new Date()
+...   },
+...   {
+...     sensor_id: 3,
+...     sensor_name: "Gas Sensor C",
+...     sensor_type: "Gas",
+...     unit: "ppm",
+...     location: "Chemical Lab",
+...     created_at: new Date()
+...   }
+... ])
+...
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6981bf1e60a002868f628ca4'),
+    '1': ObjectId('6981bf1e60a002868f628ca5'),
+    '2': ObjectId('6981bf1e60a002868f628ca6')
+  }
+}
+iot_analytics> db.sensor_readings.insertMany([
+...   {
+...     reading_id: 1,
+...     device_id: 1,
+...     sensor_id: 1,
+...     reading_value: 36.5,
+...     reading_time: new Date()
+...   },
+...   {
+...     reading_id: 2,
+...     device_id: 1,
+...     sensor_id: 1,
+...     reading_value: 37.2,
+...     reading_time: new Date()
+...   },
+...   {
+...     reading_id: 3,
+...     device_id: 2,
+...     sensor_id: 2,
+...     reading_value: 65.4,
+...     reading_time: new Date()
+...   },
+...   {
+...     reading_id: 4,
+...     device_id: 2,
+...     sensor_id: 2,
+...     reading_value: 67.1,
+...     reading_time: new Date()
+...   },
+...   {
+...     reading_id: 5,
+...     device_id: 1,
+...     sensor_id: 3,
+...     reading_value: 410.8,
+...     reading_time: new Date()
+...   }
+... ])
+...
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6981bf3460a002868f628ca7'),
+    '1': ObjectId('6981bf3460a002868f628ca8'),
+    '2': ObjectId('6981bf3460a002868f628ca9'),
+    '3': ObjectId('6981bf3460a002868f628caa'),
+    '4': ObjectId('6981bf3460a002868f628cab')
+  }
+}
+iot_analytics> db.alerts.insertMany([
+...   {
+...     alert_id: 1,
+...     sensor_id: 1,
+...     device_id: 1,
+...     alert_message: "Temperature exceeded safe limit",
+...     alert_level: "HIGH",
+...     created_at: new Date()
+...   },
+...   {
+...     alert_id: 2,
+...     sensor_id: 3,
+...     device_id: 1,
+...     alert_message: "Gas concentration rising",
+...     alert_level: "MEDIUM",
+...     created_at: new Date()
+...   }
+... ])
+...
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6981bf3c60a002868f628cac'),
+    '1': ObjectId('6981bf3c60a002868f628cad')
+  }
+}
+iot_analytics> db.sensor_readings.find()
+[
+  {
+    _id: ObjectId('6981bf3460a002868f628ca7'),
+    reading_id: 1,
+    device_id: 1,
+    sensor_id: 1,
+    reading_value: 36.5,
+    reading_time: ISODate('2026-02-03T09:26:12.296Z')
+  },
+  {
+    _id: ObjectId('6981bf3460a002868f628ca8'),
+    reading_id: 2,
+    device_id: 1,
+    sensor_id: 1,
+    reading_value: 37.2,
+    reading_time: ISODate('2026-02-03T09:26:12.296Z')
+  },
+  {
+    _id: ObjectId('6981bf3460a002868f628ca9'),
+    reading_id: 3,
+    device_id: 2,
+    sensor_id: 2,
+    reading_value: 65.4,
+    reading_time: ISODate('2026-02-03T09:26:12.296Z')
+  },
+  {
+    _id: ObjectId('6981bf3460a002868f628caa'),
+    reading_id: 4,
+    device_id: 2,
+    sensor_id: 2,
+    reading_value: 67.1,
+    reading_time: ISODate('2026-02-03T09:26:12.296Z')
+  },
+  {
+    _id: ObjectId('6981bf3460a002868f628cab'),
+    reading_id: 5,
+    device_id: 1,
+    sensor_id: 3,
+    reading_value: 410.8,
+    reading_time: ISODate('2026-02-03T09:26:12.296Z')
+  }
+]
+iot_analytics> db.sensor_readings
+...   .find()
+...   .sort({ reading_time: -1 })
+...   .limit(5)
+...
+[
+  {
+    _id: ObjectId('6981bf3460a002868f628caa'),
+    reading_id: 4,
+    device_id: 2,
+    sensor_id: 2,
+    reading_value: 67.1,
+    reading_time: ISODate('2026-02-03T09:26:12.296Z')
+  },
+  {
+    _id: ObjectId('6981bf3460a002868f628cab'),
+    reading_id: 5,
+    device_id: 1,
+    sensor_id: 3,
+    reading_value: 410.8,
+    reading_time: ISODate('2026-02-03T09:26:12.296Z')
+  },
+  {
+    _id: ObjectId('6981bf3460a002868f628ca8'),
+    reading_id: 2,
+    device_id: 1,
+    sensor_id: 1,
+    reading_value: 37.2,
+    reading_time: ISODate('2026-02-03T09:26:12.296Z')
+  },
+  {
+    _id: ObjectId('6981bf3460a002868f628ca7'),
+    reading_id: 1,
+    device_id: 1,
+    sensor_id: 1,
+    reading_value: 36.5,
+    reading_time: ISODate('2026-02-03T09:26:12.296Z')
+  },
+  {
+    _id: ObjectId('6981bf3460a002868f628ca9'),
+    reading_id: 3,
+    device_id: 2,
+    sensor_id: 2,
+    reading_value: 65.4,
+    reading_time: ISODate('2026-02-03T09:26:12.296Z')
+  }
+]
+iot_analytics> db.sensor_readings.aggregate([
+...   {
+...     $lookup: {
+...       from: "sensors",
+...       localField: "sensor_id",
+...       foreignField: "sensor_id",
+...       as: "sensor"
+...     }
+...   },
+...   { $unwind: "$sensor" },
+...   {
+...     $lookup: {
+...       from: "devices",
+...       localField: "device_id",
+...       foreignField: "device_id",
+...       as: "device"
+...     }
+...   },
+...   { $unwind: "$device" },
+...   {
+...     $project: {
+...       _id: 0,
+...       device_name: "$device.device_name",
+...       sensor_name: "$sensor.sensor_name",
+...       sensor_type: "$sensor.sensor_type",
+...       reading_value: 1,
+...       unit: "$sensor.unit",
+...       reading_time: 1
+...     }
+...   }
+... ])
+...
+[
+  {
+    reading_value: 36.5,
+    reading_time: ISODate('2026-02-03T09:26:12.296Z'),
+    device_name: 'ESP32-Node-01',
+    sensor_name: 'Temp Sensor A',
+    sensor_type: 'Temperature',
+    unit: '°C'
+  },
+  {
+    reading_value: 37.2,
+    reading_time: ISODate('2026-02-03T09:26:12.296Z'),
+    device_name: 'ESP32-Node-01',
+    sensor_name: 'Temp Sensor A',
+    sensor_type: 'Temperature',
+    unit: '°C'
+  },
+  {
+    reading_value: 65.4,
+    reading_time: ISODate('2026-02-03T09:26:12.296Z'),
+    device_name: 'RaspberryPi-Edge-01',
+    sensor_name: 'Humidity Sensor B',
+    sensor_type: 'Humidity',
+    unit: '%'
+  },
+  {
+    reading_value: 67.1,
+    reading_time: ISODate('2026-02-03T09:26:12.296Z'),
+    device_name: 'RaspberryPi-Edge-01',
+    sensor_name: 'Humidity Sensor B',
+    sensor_type: 'Humidity',
+    unit: '%'
+  },
+  {
+    reading_value: 410.8,
+    reading_time: ISODate('2026-02-03T09:26:12.296Z'),
+    device_name: 'ESP32-Node-01',
+    sensor_name: 'Gas Sensor C',
+    sensor_type: 'Gas',
+    unit: 'ppm'
+  }
+]
+iot_analytics> db.sensor_readings.aggregate([
+...   {
+...     $lookup: {
+...       from: "sensors",
+...       localField: "sensor_id",
+...       foreignField: "sensor_id",
+...       as: "sensor"
+...     }
+...   },
+...   { $unwind: "$sensor" },
+...   {
+...     $match: {
+...       "sensor.sensor_type": "Temperature",
+...       reading_value: { $gt: 35 }
+...     }
+...   }
+... ])
+...
+[
+  {
+    _id: ObjectId('6981bf3460a002868f628ca7'),
+    reading_id: 1,
+    device_id: 1,
+    sensor_id: 1,
+    reading_value: 36.5,
+    reading_time: ISODate('2026-02-03T09:26:12.296Z'),
+    sensor: {
+      _id: ObjectId('6981bf1e60a002868f628ca4'),
+      sensor_id: 1,
+      sensor_name: 'Temp Sensor A',
+      sensor_type: 'Temperature',
+      unit: '°C',
+      location: 'Factory Floor',
+      created_at: ISODate('2026-02-03T09:25:50.876Z')
+    }
+  },
+  {
+    _id: ObjectId('6981bf3460a002868f628ca8'),
+    reading_id: 2,
+    device_id: 1,
+    sensor_id: 1,
+    reading_value: 37.2,
+    reading_time: ISODate('2026-02-03T09:26:12.296Z'),
+    sensor: {
+      _id: ObjectId('6981bf1e60a002868f628ca4'),
+      sensor_id: 1,
+      sensor_name: 'Temp Sensor A',
+      sensor_type: 'Temperature',
+      unit: '°C',
+      location: 'Factory Floor',
+      created_at: ISODate('2026-02-03T09:25:50.876Z')
+    }
+  }
+]
+iot_analytics> db.devices.updateOne(
+...   { device_id: 2 },
+...   { $set: { status: "INACTIVE" } }
+... )
+...
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+iot_analytics> db.sensor_readings.updateOne(
+...   { reading_id: 1 },
+...   { $set: { reading_value: 36.8 } }
+... )
+...
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
